@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.vercel/
+.superpowers/
+.DS_Store
+/video_2026-12-28_12-26-29.mp4

@@ -75,3 +75,18 @@ test('an absent cue is an error in the complete manifest', async () => {
   const { player } = setup()
   await expect(player.playCue('missing', 'en')).rejects.toThrow('Missing audio cue')
 })
+
+test('pausing a pending browser play keeps the cue available to continue', async () => {
+  const { player, voice } = setup()
+  let reject = (_error: Error) => {}
+  voice.play.mockImplementationOnce(() => new Promise<void>((_resolve, fail) => { reject = fail }))
+  const status = player.playCue('vote', 'en').then(() => 'finished', () => 'failed')
+  player.pause()
+  reject(new DOMException('The play request was interrupted by a call to pause.', 'AbortError'))
+  await Promise.resolve()
+  await Promise.resolve()
+  await player.resume()
+  voice.dispatchEvent(new Event('ended'))
+  expect(await status).toBe('finished')
+  expect(voice.play).toHaveBeenCalledTimes(2)
+})

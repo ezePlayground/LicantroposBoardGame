@@ -13,7 +13,15 @@ export function createBrowserAudio(
   if (manifest.ambience) ambience.src = manifest.ambience
   ambience.preload = 'none'
   let ambienceActive = false
+  let playbackAttempt = 0
   let finishCue: (() => void) | undefined
+
+  function play(element: HTMLAudioElement) {
+    const attempt = playbackAttempt
+    return element.play().catch(error => {
+      if (attempt === playbackAttempt) throw error
+    })
+  }
 
   return {
     playCue(key: string, language: Language) {
@@ -39,13 +47,13 @@ export function createBrowserAudio(
         finishCue = finish
         voice.addEventListener('ended', finish)
         voice.addEventListener('error', fail)
-        void voice.play().catch(error => settle(error))
+        void play(voice).catch(error => settle(error))
       })
     },
     startAmbience() {
       if (!manifest.ambience) return
       ambienceActive = true
-      return ambience.play()
+      return play(ambience)
     },
     stopAmbience() {
       ambienceActive = false
@@ -53,16 +61,18 @@ export function createBrowserAudio(
       ambience.currentTime = 0
     },
     pause() {
+      playbackAttempt++
       voice.pause()
       ambience.pause()
     },
     async resume() {
       await Promise.all([
-        ambienceActive ? ambience.play() : undefined,
-        finishCue ? voice.play() : undefined,
+        ambienceActive ? play(ambience) : undefined,
+        finishCue ? play(voice) : undefined,
       ])
     },
     stopAll() {
+      playbackAttempt++
       finishCue?.()
       voice.pause()
       voice.currentTime = 0

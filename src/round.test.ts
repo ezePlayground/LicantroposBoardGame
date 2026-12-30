@@ -23,7 +23,7 @@ afterEach(() => { vi.useRealTimers() })
 
 test('narration finishes before role time starts, then full discussion begins', async () => {
   const { round, audio, state, finish } = setup()
-  round.start({ steps, settings: { discussionMinutes: 5, actionTimes: { lookout: 2 } }, language: 'es' })
+  round.start({ steps, settings: { discussionMinutes: 5, actionSeconds: 2 }, language: 'es' })
   expect(audio.playCue).toHaveBeenLastCalledWith('eyes-close', 'es')
   await finish()
   expect(audio.playCue).toHaveBeenLastCalledWith('role/lookout', 'es')
@@ -43,7 +43,7 @@ test('narration finishes before role time starts, then full discussion begins', 
 
 test('discussion announces both warnings, counts aloud, and votes once', async () => {
   const { round, audio, state, finish } = setup()
-  round.start({ steps: [], settings: { discussionMinutes: 5, actionTimes: {} }, language: 'en' })
+  round.start({ steps: [], settings: { discussionMinutes: 5, actionSeconds: 10 }, language: 'en' })
   await finish()
   await vi.advanceTimersByTimeAsync(239000)
   round.pause()
@@ -62,7 +62,7 @@ test('discussion announces both warnings, counts aloud, and votes once', async (
 
 test('stopped narration cannot advance a later round', async () => {
   const { round, audio, state, finish } = setup()
-  const config = { steps, settings: { discussionMinutes: 5, actionTimes: {} }, language: 'en' as const }
+  const config = { steps, settings: { discussionMinutes: 5, actionSeconds: 10 }, language: 'en' as const }
   round.start(config)
   round.stop()
   await finish()
@@ -72,7 +72,7 @@ test('stopped narration cannot advance a later round', async () => {
 
 test('a failed role recording halts the sequence until the player stops', async () => {
   const { round, audio, state, finish } = setup()
-  round.start({ steps, settings: { discussionMinutes: 5, actionTimes: {} }, language: 'en' })
+  round.start({ steps, settings: { discussionMinutes: 5, actionSeconds: 10 }, language: 'en' })
   vi.mocked(audio.playCue).mockRejectedValueOnce(new Error('missing recording'))
   await finish()
   await vi.advanceTimersByTimeAsync(30000)
@@ -80,4 +80,44 @@ test('a failed role recording halts the sequence until the player stops', async 
   expect(audio.playCue).toHaveBeenCalledTimes(2)
   round.stop()
   expect(state()).toMatchObject({ phase: 'idle', paused: false })
+})
+
+
+test('a one-minute discussion opens with eyes-open and still warns at 30 seconds', async () => {
+  const { round, audio, state, finish } = setup()
+  round.start({ steps: [], settings: { discussionMinutes: 1, actionSeconds: 10 }, language: 'en' })
+  await finish()
+
+  expect(state()).toMatchObject({ phase: 'discussion', remainingSeconds: 60 })
+  expect(vi.mocked(audio.playCue).mock.calls).toEqual([['eyes-close', 'en'], ['eyes-open', 'en']])
+  await vi.advanceTimersByTimeAsync(30000)
+  expect(vi.mocked(audio.playCue).mock.calls.slice(2)).toEqual([['warning-30', 'en']])
+})
+
+test('a shared turn finishes every opening cue, waits, and closes before the next role', async () => {
+  const { round, audio, state, finish } = setup()
+  const first = { ...steps[0], openingCues: ['signal'], closingCues: ['close'] }
+  round.start({ steps: [first, { cue: 'next', requires: [] }], settings: { discussionMinutes: 1, actionSeconds: 1 }, language: 'es' })
+  await finish()
+  await finish()
+  expect(audio.playCue).toHaveBeenLastCalledWith('signal', 'es')
+  expect(state()?.remainingSeconds).toBeUndefined()
+  await finish()
+  await vi.advanceTimersByTimeAsync(1000)
+  expect(audio.playCue).toHaveBeenLastCalledWith('close', 'es')
+  await finish()
+  expect(audio.playCue).toHaveBeenLastCalledWith('next', 'es')
+})
+
+test('the artifact reminder finishes after dawn before the full discussion timer starts', async () => {
+  const { round, audio, state, finish } = setup()
+  const config = { steps: [], dawnCues: ['artifact-check'], settings: { discussionMinutes: 1, actionSeconds: 10 }, language: 'es' as const }
+  round.start(config)
+  await finish()
+  expect(audio.playCue).toHaveBeenLastCalledWith('eyes-open', 'es')
+  await finish()
+  expect(audio.playCue).toHaveBeenLastCalledWith('artifact-check', 'es')
+  expect(state()?.remainingSeconds).toBeUndefined()
+  await finish()
+  expect(state()).toMatchObject({ phase: 'discussion', remainingSeconds: 60 })
 })

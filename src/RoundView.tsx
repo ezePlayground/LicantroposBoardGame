@@ -5,30 +5,36 @@ export function RoundView({ state, text, roleName, pause, resume, stop }: {
   state: RoundSnapshot; text: Messages; roleName?: string
   pause: () => void; resume: () => void; stop: () => void
 }) {
+  const night = state.phase === 'night'
   const voting = state.phase === 'voting'
-  const discussion = state.phase === 'discussion'
+  const finished = voting || state.audioFailed
   const seconds = state.remainingSeconds
-  return <section className="round-view" aria-labelledby="round-phase">
-    <div>
+
+  return <>
+    <header className="page-header phase-header">{text.title}</header>
+    <section className="screen-content round-stage" aria-labelledby="round-phase">
       <h1 tabIndex={-1} id="round-phase">
-        {voting ? text.voting : discussion ? text.discussion : text.night}
+        {voting ? text.voting : night ? text.night : text.discussion}
       </h1>
-      {state.audioFailed && <p className="round-error" role="alert">{text.error}</p>}
-      {!voting && roleName && <p className="current-role">{roleName}</p>}
-      {!voting && seconds !== undefined && <p className="clock" role="timer" aria-label={text.timer}>
-        {Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, '0')}
-      </p>}
-      {!voting && !discussion && !roleName && <p>{text.nightInstruction}</p>}
-      {voting && <p>{text.voteInstruction}</p>}
-      {!voting && state.paused && !state.audioFailed && <p className="paused" role="status">{text.paused}</p>}
-    </div>
-    <div className="round-controls">
-      {!voting && !state.audioFailed && (
+      {state.audioFailed ? <p className="round-error" role="alert">{text.error}</p> : voting ?
+        <p>{text.voteInstruction}</p> :
+        <>
+          {night && <p className={roleName ? 'current-role' : undefined}>{roleName ?? text.nightInstruction}</p>}
+          <div className={night ? 'clock-slot' : 'clock-slot discussion-clock'}>
+            {seconds !== undefined && <p className="clock" role="timer" aria-label={text.timer}>
+              {Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, '0')}
+            </p>}
+          </div>
+          <p className="paused" role="status">{state.paused ? text.paused : ''}</p>
+        </>}
+    </section>
+    <footer className="action-bar round-controls">
+      {finished ? <button className="primary" onClick={stop}>{text.home}</button> : <>
+        <button onClick={stop}>{text.stop}</button>
         <button className="primary" onClick={state.paused ? resume : pause}>
           {state.paused ? text.resume : text.pause}
         </button>
-      )}
-      <button className={voting ? 'primary' : 'secondary'} onClick={stop}>{voting ? text.home : text.stop}</button>
-    </div>
-  </section>
+      </>}
+    </footer>
+  </>
 }

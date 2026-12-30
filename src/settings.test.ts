@@ -1,12 +1,11 @@
 import { expect, test } from 'vitest'
-import { actionSeconds, defaultSettings, readWholeNumber } from './settings'
+import { defaultSettings, readWholeNumber } from './settings'
 import { getInitialLanguage } from './messages'
 
 test('settings accept whole values from 1 to 15 and start at the agreed defaults', () => {
   const settings = defaultSettings()
   expect(settings.discussionMinutes).toBe(5)
-  expect(actionSeconds(settings, 'lookout')).toBe(10)
-  expect(actionSeconds({ ...settings, actionTimes: { lookout: 1 } }, 'guide')).toBe(10)
+  expect(settings.actionSeconds).toBe(10)
   expect(['1', '15', '0', '', '16', '1.5'].map(readWholeNumber))
     .toEqual([1, 15, undefined, undefined, undefined, undefined])
 })

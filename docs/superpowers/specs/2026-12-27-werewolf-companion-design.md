@@ -4,7 +4,7 @@
 
 ## Goal
 
-Give a group playing with physical cards a web companion that guides the night phase with background audio and spoken role instructions. Players choose the roles in play and configure the timer and the time each role has to act. New groups can give players more time, and experienced groups can shorten the wait between cues.
+Give a group playing with physical cards a web companion that guides the night phase with background audio and spoken role instructions. Players choose the roles in play and configure the discussion timer and the shared action duration. New groups can give players more time, and experienced groups can shorten the wait between cues.
 
 The confirmed stack is React, TypeScript, Vite, plain CSS, Vitest, and Vercel. The companion uses an original interface and narration.
 
@@ -52,15 +52,15 @@ The user will provide the night ambience and the English and Spanish recordings 
 - **AC-01** — Home displays the complete roster for the One Night Ultimate releases in scope, grouped by edition or expansion. Each role appears under every set that includes it, with a control showing whether it is enabled or disabled.
 - **AC-02** — Enabling or disabling a role in any set updates every entry for that role. Other roles keep their selections. Selecting the same role across multiple sets does not duplicate its night cues. Disabled roles are skipped.
 - **AC-15** — The first time a player opens the companion, all roles are disabled.
-- **AC-03** — The Configuration button on Home opens settings with a discussion duration control and a separate action time control for each role that wakes. The discussion duration accepts whole minutes from 1 through 15 and defaults to 5 minutes.
-- **AC-04** — Changes to the timer duration and role action times apply to the next round. Changing one role's action time leaves the other roles' settings at their configured values.
-- **AC-14** — Each role that wakes defaults to a 10-second action window after its spoken instructions finish. Players can adjust each action time independently in Configuration from 1 to 15 seconds, inclusive.
-- **AC-16** — After Stop returns to Home, the selected roles, discussion duration, and individual role action times are retained for the next round. Refreshing the page restores all roles to disabled, the discussion duration to 5 minutes, and every role's action time to 10 seconds.
+- **AC-03** — Configuration has one discussion duration and one action duration for all roles. The discussion duration accepts whole minutes from 1 through 15 and defaults to 5 minutes.
+- **AC-04** — Both settings apply to the next round. Each duration can be changed independently.
+- **AC-14** — Each night action window uses the same duration after its spoken instructions finish. This setting accepts whole seconds from 1 through 15 and defaults to 10 seconds.
+- **AC-16** — After Stop returns to Home, the selected roles and both durations are retained for the next round. Refreshing the page restores all roles to disabled, the discussion duration to 5 minutes, and the shared action duration to 10 seconds.
 
 ### Audio, timer, and playback
 
 - **AC-05** — Home always displays Start. Start is enabled only while at least one role is enabled. Pressing the enabled button begins the round, starts background audio, and switches the round controls to Pause and Stop.
-- **AC-06** — The companion plays the applicable spoken instructions for enabled roles in the published wake order. After a role's instructions finish, the companion waits for its configured action time before advancing. Roles that never wake remain selectable and receive no wake cue or action window.
+- **AC-06** — The companion plays the applicable spoken instructions for enabled roles in the published wake order. After a role's instructions finish, the companion waits for the shared action duration before advancing. Roles that never wake remain selectable and receive no wake cue or action window.
 - **AC-07** — Pressing Start begins the night phase. When the final night action window ends, the night ambience stops and the discussion countdown starts automatically from the full configured duration. If the selection has no night actions, that transition follows the opening phase announcement.
 - **AC-08** — Pressing Pause pauses all active audio and freezes the active role action window or discussion countdown. Pause changes to Continue.
 - **AC-09** — Pressing Continue resumes audio and cue progression from where they stopped, resumes the active role action window or discussion countdown with the same remaining time, and changes Continue back to Pause.
@@ -69,7 +69,7 @@ The user will provide the night ambience and the English and Spanish recordings 
 
 ### Countdown warnings and voting
 
-- **AC-11** — During discussion, the companion announces aloud when 1 minute remains and again when 30 seconds remain.
+- **AC-11** — During discussion, the companion announces aloud when 1 minute remains and again when 30 seconds remain. For a discussion configured to exactly 1 minute, play only the eyes-open cue at the start, then give the 30-second warning as usual.
 - **AC-12** — At 10 seconds remaining, the companion starts an audible countdown, speaking each number from 10 through 1 as that number of seconds remains.
 - **AC-13** — When the timer reaches zero, the companion says “Time to vote” aloud in the selected language and displays the voting screen. The screen remains visible until a player selects Return Home. The selected roles, discussion duration, and action times are retained on Home.
 
@@ -78,7 +78,13 @@ The user will provide the night ambience and the English and Spanish recordings 
 - **AC-17** — The first version supports English and Spanish for the menus, settings, and round controls, as well as for spoken role instructions, discussion warnings, the final countdown, and the voting cue.
 - **AC-18** — On page load, use the browser's preferred language if it is English or Spanish, including regional variants. Use English when the preferred language is unsupported. Players can switch between English and Spanish in the menu. The selected language applies to the interface and spoken cues.
 
+## Original bonus pack references
+
+The Vampire rulebook identifies the original Bonus Packs 1 and 2. The original Bonus Pack 3 lists Body Snatcher, Empath, and Nostradamus as its three playable roles. [Bonus Pack 3 catalog entry](https://boardgamegeek.com/boardgame/228578)
+
+Family Man and Ricochet Rhino are documented as originating in Bonus Pack 4. The exact remaining roles in the original pack need confirmation. [Super Heroes edition notes](https://www.buffalolib.org/sites/default/files/gaming-unplugged/desc/One%20Night%20Ultimate%20Superheroes%20Description.pdf#page=2)
+
 ## Open questions
 
-1. **Original bonus packs** — The combined Bonus Roles release verifies the consolidated roster. The Vampire rulebook lists the contents of Bonus Packs 1 and 2 on its final page. Verify the original groupings for Bonus Packs 3 and 4 separately.
+1. **Original bonus packs** — The combined Bonus Roles release verifies the consolidated roster. Confirm the remaining role membership of the original Bonus Pack 4.
 2. **Special wake steps** — The combined chart identifies several shared or conditional steps. Confirm how those steps map to the supplied recordings and action windows before finalizing the complete cue sequence.

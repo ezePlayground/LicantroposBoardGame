@@ -14,7 +14,7 @@ The linked phone app is Bézier Games’ One Night companion for Werewolf, Daybr
 | --- | --- | --- | --- |
 | Start of the game · `eyes-close` | Everyone, close your eyes. | Cerrad los ojos todos | Play before the first role. Night ambience starts with the round. |
 | End of the night and start of discussion · `eyes-open` | Everyone wake up. | Despertad todos. | Night ambience stops and the discussion timer starts. |
-| One minute left · `warning-60` | One minute left to discuss. | Queda un minuto para hablar. | At 60 seconds remaining. Whether to play it at the start of a one-minute round is still open. |
+| One minute left · `warning-60` | One minute left to discuss. | Queda un minuto para hablar. | At 60 seconds remaining in discussions longer than one minute. A one-minute discussion starts with the eyes-open cue only. |
 | Thirty seconds left · `warning-30` | Thirty seconds left. | Quedan treinta segundos. | At 30 seconds remaining. |
 | Discussion ends and voting begins · `vote` | Time to vote. | Hora de votar. | At zero. The voting screen stays up until someone returns Home. |
 | After players finish voting · proposed `round-end` | That’s the end of this round. Check the result together. | Terminó esta ronda. Revisen el resultado entre todos. | Optional take. The current app does not detect when the group finishes voting. |

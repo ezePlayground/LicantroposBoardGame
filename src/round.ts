@@ -1,6 +1,6 @@
 import type { Language } from './messages'
 import type { NightStep } from './roster'
-import { actionSeconds, type Settings } from './settings'
+import type { Settings } from './settings'
 
 export interface RoundAudio {
   playCue(key: string, language: Language): Promise<void>
@@ -19,7 +19,7 @@ export type RoundSnapshot = {
   audioFailed?: boolean
 }
 
-export type RoundConfig = { steps: NightStep[]; settings: Settings; language: Language }
+export type RoundConfig = { steps: NightStep[]; dawnCues?: string[]; settings: Settings; language: Language }
 
 export function createRound(audio: RoundAudio, onChange: (state: RoundSnapshot) => void) {
   let state: RoundSnapshot = { phase: 'idle', paused: false }
@@ -54,6 +54,12 @@ export function createRound(audio: RoundAudio, onChange: (state: RoundSnapshot) 
     })
   }
 
+  function playSequence(cues: string[], next: () => void) {
+    const [first, ...rest] = cues
+    if (first) play(first, () => playSequence(rest, next))
+    else next()
+  }
+
   function updateClock() {
     const running = clock
     if (!running || state.paused) return
@@ -79,9 +85,8 @@ export function createRound(audio: RoundAudio, onChange: (state: RoundSnapshot) 
   function discussion() {
     audio.stopAmbience()
     const duration = config.settings.discussionMinutes * 60
-    publish({ phase: 'discussion', activeRole: undefined, remainingSeconds: duration })
-    play('eyes-open')
-    count(duration, seconds => {
+    publish({ phase: 'discussion', activeRole: undefined, remainingSeconds: undefined })
+    const startTimer = () => count(duration, seconds => {
       if (seconds === 0) {
         clock = undefined
         publish({ phase: 'voting' })
@@ -92,6 +97,12 @@ export function createRound(audio: RoundAudio, onChange: (state: RoundSnapshot) 
         play('count-' + seconds)
       }
     })
+    if (config.dawnCues?.length) {
+      playSequence(['eyes-open', ...config.dawnCues], startTimer)
+    } else {
+      play('eyes-open')
+      startTimer()
+    }
   }
 
   function nightStep(index: number) {
@@ -103,13 +114,18 @@ export function createRound(audio: RoundAudio, onChange: (state: RoundSnapshot) 
 
     clock = undefined
     publish({ activeRole: step.actionRole, remainingSeconds: undefined })
-    play(step.cue, () => {
+    const closeTurn = () => {
+      clock = undefined
+      if (step.closingCues?.length) publish({ remainingSeconds: undefined })
+      playSequence(step.closingCues ?? [], () => nightStep(index + 1))
+    }
+    playSequence([step.cue, ...(step.openingCues ?? [])], () => {
       if (!step.actionRole) {
-        nightStep(index + 1)
+        closeTurn()
         return
       }
-      count(actionSeconds(config.settings, step.actionRole), seconds => {
-        if (seconds === 0) nightStep(index + 1)
+      count(config.settings.actionSeconds, seconds => {
+        if (seconds === 0) closeTurn()
       })
     })
   }

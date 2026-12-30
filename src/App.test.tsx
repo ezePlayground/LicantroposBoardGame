@@ -110,9 +110,12 @@ test('the Spanish release uses Spanish even with English browser preferences', a
   const audio = { playCue: vi.fn(async () => {}), startAmbience: vi.fn(), stopAmbience: vi.fn(), pause: vi.fn(), resume: vi.fn(), stopAll: vi.fn() }
   const { host, click } = mount(audio, 'en-US', false, true)
   expect(document.documentElement.lang).toBe('es')
+  expect(document.title).toBe('Licántropos')
+  expect(host.querySelector('.wordmark')?.textContent).toBe('Licántropos')
   click('Ajustes')
   expect(host.querySelector('option[lang="en"]')).toBeNull()
   click('Volver')
+  expect(document.activeElement?.textContent).toBe('Elige los roles')
   act(() => host.querySelector<HTMLInputElement>('input[type=checkbox]')!.click())
   await act(async () => { click('Iniciar') })
   expect(audio.playCue).toHaveBeenCalledWith('eyes-close', 'es')
@@ -124,7 +127,7 @@ test('one action duration controls both night turns independently of discussion'
   const { host, click } = mount(audio, 'es', false, true, releaseCatalog)
   click('Ajustes')
   const selects = [...host.querySelectorAll('select')]
-  expect(selects.map(select => select.value)).toEqual(['5', '10'])
+  expect(selects.map(select => select.value)).toEqual(['5', '5'])
   const actionDuration = selects[1]
   expect(actionDuration.labels?.[0]?.querySelector('span')?.textContent).toBe('Tiempo de acción')
   act(() => {
@@ -156,7 +159,7 @@ test('an unrecorded follow-up consumes no time between recorded turns', async ()
     act(() => role.click())
   }
   await act(async () => { click('Iniciar') })
-  await act(async () => { await vi.advanceTimersByTimeAsync(10000) })
+  await act(async () => { await vi.advanceTimersByTimeAsync(5000) })
   expect(audio.playCue).toHaveBeenLastCalledWith('role/minion', 'es')
   expect(host.querySelector('.current-role')?.textContent).toBe('Compinche')
 })

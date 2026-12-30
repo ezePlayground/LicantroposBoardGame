@@ -54,8 +54,8 @@ The user will provide the night ambience and the English and Spanish recordings 
 - **AC-15** — The first time a player opens the companion, all roles are disabled.
 - **AC-03** — Configuration has one discussion duration and one action duration for all roles. The discussion duration accepts whole minutes from 1 through 15 and defaults to 5 minutes.
 - **AC-04** — Both settings apply to the next round. Each duration can be changed independently.
-- **AC-14** — Each night action window uses the same duration after its spoken instructions finish. This setting accepts whole seconds from 1 through 15 and defaults to 10 seconds.
-- **AC-16** — After Stop returns to Home, the selected roles and both durations are retained for the next round. Refreshing the page restores all roles to disabled, the discussion duration to 5 minutes, and the shared action duration to 10 seconds.
+- **AC-14** — Each night action window uses the same duration after its spoken instructions finish. This setting accepts whole seconds from 1 through 15 and defaults to 5 seconds.
+- **AC-16** — After Stop returns to Home, the selected roles and both durations are retained for the next round. Refreshing the page restores all roles to disabled, the discussion duration to 5 minutes, and the shared action duration to 5 seconds.
 
 ### Audio, timer, and playback
 

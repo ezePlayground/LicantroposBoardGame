@@ -1,7 +1,7 @@
 export type Settings = { discussionMinutes: number; actionSeconds: number }
 
 export function defaultSettings(): Settings {
-  return { discussionMinutes: 5, actionSeconds: 10 }
+  return { discussionMinutes: 5, actionSeconds: 5 }
 }
 
 export function readWholeNumber(value: string): number | undefined {

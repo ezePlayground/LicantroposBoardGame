@@ -13,6 +13,8 @@ export function RoundView({ state, text, roleName, pause, resume, stop }: {
   return <>
     <header className="page-header phase-header">{text.title}</header>
     <section className="screen-content round-stage" aria-labelledby="round-phase">
+      <span className={`phase-emblem emblem ${state.audioFailed ? 'emblem-moon' :
+        voting ? 'emblem-vote' : night ? 'emblem-moon' : 'emblem-sun'}`} aria-hidden="true" />
       <h1 tabIndex={-1} id="round-phase">
         {voting ? text.voting : night ? text.night : text.discussion}
       </h1>

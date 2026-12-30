@@ -17,9 +17,12 @@ export function Home({ catalog, selected, openEditions, language, text, toggle, 
   const prefix = useId()
   const roles = new Map(catalog.roles.map(role => [role.id, role]))
   return <>
-    <header className="page-header">
-      <div className="wordmark"><span className="moon" aria-hidden="true" />{text.title}</div>
-      <button onClick={openSettings}>{text.configuration}</button>
+    <header className="cover">
+      <button className="cover-settings" onClick={openSettings}>{text.configuration}</button>
+      <div className="cover-title">
+        <div className="wordmark">{text.title}</div>
+        <p>{text.subtitle}</p>
+      </div>
     </header>
     <section className="screen-content role-selection" aria-labelledby="choose-roles">
       <h1 id="choose-roles" tabIndex={-1}>{text.setup}</h1>
@@ -38,7 +41,10 @@ export function Home({ catalog, selected, openEditions, language, text, toggle, 
             <h2>
               <button className="edition-toggle" aria-expanded={expanded} aria-controls={panelId}
                 onClick={() => toggleEdition(set.id)}>
-                <span id={nameId}>{set.name[language]}</span>
+                <span className="edition-name" id={nameId}>
+                  <span className={set.id === 'daybreak' ? 'emblem emblem-sun' : 'emblem emblem-moon'} aria-hidden="true" />
+                  {set.name[language]}
+                </span>
                 <span className="edition-meta">
                   {count > 0 && <span className="edition-count">{text.editionCount(count)}</span>}
                   <span className="chevron" aria-hidden="true" />

@@ -1,17 +1,18 @@
 :root {
   color-scheme: dark;
-  --canvas: #141920;
-  --surface: #1d252e;
-  --checked: #342d25;
-  --text: #f4f0e8;
-  --muted: #bdc7d2;
-  --divider: #384553;
-  --border: #718195;
-  --accent: #f4cc84;
-  --ink: #222019;
+  --canvas: #111714;
+  --surface: #1a231d;
+  --checked: #343024;
+  --text: #f5ecdc;
+  --muted: #c1c5b6;
+  --divider: #35443a;
+  --border: #697a6c;
+  --accent: #e9c28a;
+  --ink: #241d14;
   --error: #ffb5a7;
-  --focus: #9bd7ff;
+  --focus: #f8dfa9;
   --radius: 0.5rem;
+  --display: Georgia, "Times New Roman", serif;
   background: var(--canvas);
   color: var(--text);
   font-family: system-ui, sans-serif;
@@ -25,7 +26,7 @@ body { margin: 0; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 
 h1, h2, p { margin: 0; }
-h1 { font-size: 2rem; line-height: 1.15; font-weight: 660; letter-spacing: -0.03em; }
+h1 { font: 700 clamp(1.8rem, 4vw, 2.25rem)/1.15 var(--display); letter-spacing: -0.035em; }
 h2 { font-size: 1rem; line-height: 1.4; font-weight: 680; }
 p { color: var(--muted); line-height: 1.5; }
 
@@ -80,21 +81,65 @@ button:disabled {
   border-block-end: 1px solid var(--divider);
 }
 .page-header button { font-size: 0.875rem; }
+.cover {
+  display: grid;
+  align-content: end;
+  position: relative;
+  isolation: isolate;
+  min-block-size: 14rem;
+  margin: calc(var(--gutter) + env(safe-area-inset-top, 0px)) var(--gutter) 0;
+  padding: 4.625rem clamp(1rem, 4vw, 2.125rem) 2.125rem;
+  border: 1px solid #6d5d45;
+  border-radius: 0.75rem;
+  background-color: #181e1a;
+  background-image: linear-gradient(90deg, #161c18 2%, #161c18 18%, transparent 76%),
+                    url('./art/moonlit-village.webp');
+  background-repeat: no-repeat;
+  background-position: center, right center;
+  background-size: cover, cover;
+}
+.cover::after {
+  content: '';
+  position: absolute;
+  inset: 0.375rem;
+  border: 1px solid #b7986652;
+  border-radius: 0.5rem;
+  pointer-events: none;
+}
+.cover-settings {
+  position: absolute;
+  z-index: 1;
+  inset: 1rem 1rem auto auto;
+  background: #151e19;
+  font-size: 0.875rem;
+}
+.cover-title {
+  justify-self: start;
+  min-inline-size: 0;
+}
 .wordmark {
+  color: #f4d8a7;
+  font: 700 clamp(2.3rem, 7.1vw, 4rem)/1.04 var(--display);
+  letter-spacing: -0.037em;
+  font-variant-caps: small-caps;
+  text-shadow: 0 2px 9px #141612;
+}
+.cover-title p {
   display: flex;
   align-items: center;
   gap: 0.625rem;
-  min-inline-size: 0;
-  font-size: 1.1875rem;
-  font-weight: 680;
-  letter-spacing: -0.025em;
+  margin-block-start: 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #ead9bd;
 }
-.moon {
-  flex: 0 0 1.125rem;
-  block-size: 1.125rem;
-  border-radius: 50%;
-  box-shadow: inset 5px -3px var(--accent);
-  transform: rotate(-13deg);
+.cover-title p::before {
+  content: '';
+  inline-size: 1.5rem;
+  block-size: 1px;
+  background: var(--accent);
 }
 
 .screen-content { flex: 1; padding-block: 1.5rem; }
@@ -106,20 +151,82 @@ button:disabled {
   font-size: 0.875rem;
 }
 .notice p { margin-block-start: 0.25rem; }
-.editions { margin-block-start: 1.25rem; border-block-start: 1px solid var(--divider); }
-.edition { border-block-end: 1px solid var(--divider); padding-block: 0.75rem; }
+.editions { display: grid; gap: 0.875rem; margin-block-start: 1.25rem; }
+.edition { border: 1px solid var(--divider); border-radius: 0.75rem; background: #161e19; }
 .edition-toggle {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
   inline-size: 100%;
-  padding-inline: 0;
+  min-block-size: 3.75rem;
+  padding-inline: 0.75rem;
   border: 0;
+  border-radius: 0.75rem;
+  background: transparent;
   text-align: start;
   font-weight: inherit;
 }
 .edition-toggle:hover { color: var(--accent); }
+.edition-name {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-inline-size: 0;
+  font: 700 1.16rem/1.2 var(--display);
+}
+.emblem {
+  position: relative;
+  display: inline-grid;
+  flex: 0 0 auto;
+  place-items: center;
+  inline-size: 2.25rem;
+  aspect-ratio: 1;
+  border: 1px solid #8a7654;
+  border-radius: 50%;
+  background: #2a2b21;
+  color: var(--accent);
+}
+.emblem::before, .emblem::after {
+  content: '';
+  grid-area: 1 / 1;
+}
+.emblem-moon::before {
+  inline-size: 48%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow: inset 4px -3px currentColor;
+  transform: rotate(-18deg);
+}
+.emblem-moon::after {
+  inline-size: 7%;
+  aspect-ratio: 1;
+  background: currentColor;
+  transform: translate(175%, -200%) rotate(45deg);
+}
+.emblem-sun::before {
+  inline-size: 26%;
+  aspect-ratio: 1;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+.emblem-sun::after {
+  inline-size: 55%;
+  aspect-ratio: 1;
+  background:
+    linear-gradient(currentColor,currentColor) center top / 1px 18%,
+    linear-gradient(currentColor,currentColor) center bottom / 1px 18%,
+    linear-gradient(currentColor,currentColor) left center / 18% 1px,
+    linear-gradient(currentColor,currentColor) right center / 18% 1px;
+  background-repeat: no-repeat;
+}
+.emblem-vote::before {
+  inline-size: 28%;
+  block-size: 15%;
+  border-block-end: 2px solid currentColor;
+  border-inline-start: 2px solid currentColor;
+  transform: translateY(-12%) rotate(-45deg);
+}
 .edition-meta { display: flex; align-items: center; gap: 0.5rem; color: var(--muted); }
 .edition-count { font-size: 0.875rem; font-weight: 450; }
 .chevron {
@@ -132,7 +239,7 @@ button:disabled {
 }
 .edition-toggle[aria-expanded="true"] .chevron { transform: translateY(-0.125rem) rotate(45deg); }
 
-.role-options { display: grid; gap: 0.5rem; margin-block-start: 0.25rem; }
+.role-options { display: grid; gap: 0.375rem; padding: 0 0.625rem 0.625rem; }
 .role-option {
   display: flex;
   align-items: center;
@@ -140,7 +247,7 @@ button:disabled {
   min-block-size: 3rem;
   padding: 0.5rem 0.75rem;
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: 1px solid #38483d;
   border-radius: var(--radius);
   cursor: pointer;
 }
@@ -193,13 +300,19 @@ button:disabled {
 }
 .setting-row select { min-inline-size: min(100%, 7rem); font-size: 0.875rem; font-weight: 550; }
 
-.phase-header { color: var(--muted); font-size: 0.9375rem; font-weight: 650; }
+.phase-header { color: var(--accent); font: 700 1.125rem/1.25 var(--display); font-variant-caps: small-caps; }
 .round-stage {
   display: grid;
   align-content: center;
   justify-items: center;
   gap: 0.75rem;
   text-align: center;
+}
+.phase-emblem {
+  inline-size: 3.75rem;
+  outline: 1px solid #77654b;
+  outline-offset: 4px;
+  margin-block-end: 0.375rem;
 }
 .round-stage .current-role { color: var(--text); font-size: 1.375rem; font-weight: 650; }
 .round-error { color: var(--error); max-inline-size: 34ch; }
@@ -219,6 +332,18 @@ button:disabled {
 
 @media (max-width: 23rem) {
   .page { --gutter: 1rem; }
+}
+@media (max-width: 35rem) {
+  .cover {
+    min-block-size: 13rem;
+    padding-block-end: 1.375rem;
+    background-image: linear-gradient(90deg, #161c18 0%, #161c18cb 27%, #161c1826 74%),
+                      linear-gradient(0deg, #161c18e8 0%, transparent 64%),
+                      url('./art/moonlit-village.webp');
+    background-position: center, center, 85% center;
+    background-size: cover, cover, auto 100%;
+  }
+  .cover-settings { inset-inline: 1rem auto; }
 }
 @media (max-height: 30rem) {
   :root { scroll-padding-block-end: 1rem; }

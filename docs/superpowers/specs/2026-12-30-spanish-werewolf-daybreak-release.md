@@ -4,7 +4,7 @@ The first playable release uses the Bézier Games Werewolf and Daybreak rosters.
 
 - Show all 23 distinct roles in their two physical sets. Keep passive roles selectable. A selection consisting only of passive roles proceeds from the opening announcement to dawn.
 - Apply the [Daybreak rulebook’s combined order](https://cdn.shopify.com/s/files/1/0740/4855/files/Daybreak_rules_for_BGG.pdf?338=) to every selection. Sentinel precedes Doppelgänger. Filter the fixed sequence by selected roles independently of how they were selected. The shared Werewolves turn runs once when Werewolf, Alpha Wolf, or Mystic Wolf is selected. Dream Wolf signals with eyes closed during that turn and during applicable Minion instructions.
-- Settings expose one action duration for all night turns, including shared calls and conditional follow-ups. The setting accepts whole seconds from 1 to 15 and defaults to 10. The discussion duration is independent.
+- Settings expose one action duration for all night turns, including shared calls and conditional follow-ups. The setting accepts whole seconds from 1 to 15 and defaults to 5. The discussion duration is independent.
 - A recorded turn plays its available opening instructions, waits for the shared action duration, and plays its available closing cues before advancing. The cue order includes the Doppelgänger’s immediate actions, copied Minion signal, and copied-role follow-ups after Insomniac, Revealer, and Curator when applicable.
 - Play the opening and dawn cues, the applicable one-minute warning, the 30-second warning, ten independently timed countdown clips, and the voting cue. The dawn artifact reminder is reserved for rounds with Curator when that recording is available. Keep the existing pause, resume, and stop controls.
 

@@ -7,7 +7,7 @@ export function getInitialLanguage(preferred: string): Language {
 
 export const messages = {
   en: {
-    title: 'Night Companion', setup: 'Choose roles', configuration: 'Settings',
+    title: 'Night Companion', subtitle: 'Night guide', setup: 'Choose roles', configuration: 'Settings',
     settings: 'Round settings', back: 'Back', start: 'Start', pause: 'Pause', resume: 'Continue',
     stop: 'Stop', home: 'Return Home', night: 'Night phase', discussion: 'Discussion',
     voting: 'Time to vote', paused: 'Paused', round: 'Current round', language: 'Language',
@@ -24,7 +24,7 @@ export const messages = {
     timer: 'Time remaining',
   },
   es: {
-    title: 'Guía nocturna', setup: 'Elige los roles', configuration: 'Ajustes',
+    title: 'Licántropos', subtitle: 'Guía nocturna', setup: 'Elige los roles', configuration: 'Ajustes',
     settings: 'Ajustes de la ronda', back: 'Volver', start: 'Iniciar', pause: 'Pausar',
     resume: 'Continuar', stop: 'Detener', home: 'Volver al inicio', night: 'Fase nocturna',
     discussion: 'Debate', voting: 'Hora de votar', paused: 'En pausa', round: 'Ronda actual',
